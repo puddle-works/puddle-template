@@ -17,20 +17,20 @@ jobs:
       # The hook that asks before an adversarial review round (.claude/).
       - run: deno test --allow-read --allow-run .claude/
   contracts:
-    uses: puddle-works/puddle-tooling/.github/workflows/contracts-check.yml@v0.1.1
+    uses: puddle-works/puddle-tooling/.github/workflows/contracts-check.yml@ab7656544f26b568e00b2e505c1f009d569596bd # puck/safe-publish-path
     with:
-      tooling-ref: v0.1.1
+      tooling-ref: ab7656544f26b568e00b2e505c1f009d569596bd
   guardrails:
-    uses: puddle-works/puddle-tooling/.github/workflows/guardrails-check.yml@v0.1.1
+    uses: puddle-works/puddle-tooling/.github/workflows/guardrails-check.yml@ab7656544f26b568e00b2e505c1f009d569596bd # puck/safe-publish-path
     with:
-      tooling-ref: v0.1.1
+      tooling-ref: ab7656544f26b568e00b2e505c1f009d569596bd
   publish:
-    uses: puddle-works/puddle-tooling/.github/workflows/publish.yml@v0.1.1
+    uses: puddle-works/puddle-tooling/.github/workflows/publish.yml@ab7656544f26b568e00b2e505c1f009d569596bd # puck/safe-publish-path
     with:
       visibility: private # must equal visibility: in manifest.yaml
       dry-run: true # false pushes
       tests: deno test --allow-read extensions/models/
-      tooling-ref: v0.1.1
+      tooling-ref: ab7656544f26b568e00b2e505c1f009d569596bd
     secrets:
       SWAMP_API_KEY: ${{ secrets.SWAMP_API_KEY }}
       SWAMP_SIGNIN_TOKEN: ${{ secrets.SWAMP_SIGNIN_TOKEN }}
