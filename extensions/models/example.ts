@@ -11,27 +11,30 @@
  */
 import { z } from "npm:zod@4";
 
-/** The placeholder takes no settings. */
-export const GlobalArgsSchema = z.object({});
+/** A name with at least one character that isn't a space. */
+const Name = z.string().regex(/\S/, "The name must not be empty.");
+
+/** The placeholder takes no settings; any setting given is refused. */
+export const GlobalArgsSchema = z.object({}).strict();
 /** The settings of one model instance (none). */
 export type GlobalArgs = z.infer<typeof GlobalArgsSchema>;
 
 /** Arguments for `greet`. */
 export const GreetArgsSchema = z.object({
-  name: z.string().default("world").describe("Who to greet."),
-});
+  name: Name.default("world").describe("Who to greet."),
+}).strict();
 /** The arguments `greet` accepts. */
 export type GreetArgs = z.infer<typeof GreetArgsSchema>;
 
 /** What one `greet` stores. */
 export const GreetingSchema = z.object({
   /** The name as given. */
-  name: z.string(),
+  name: Name,
   /** The greeting. */
-  message: z.string(),
+  message: z.string().min(1),
   /** When the greeting was made. */
   greetedAt: z.iso.datetime(),
-});
+}).strict();
 /** The stored result of one `greet`. */
 export type Greeting = z.infer<typeof GreetingSchema>;
 
@@ -58,7 +61,15 @@ interface MethodContext {
 /** The model type: one `greet` method that stores its answer as `greeting`. */
 export const model = {
   type: "@puddleworks/puddle-template",
-  version: "2026.10.12.1",
+  version: "2026.12.18.1",
+  upgrades: [
+    {
+      toVersion: "2026.12.18.1",
+      description:
+        "greet refuses an argument it doesn't know (such as a misspelled name) and a blank name before running, instead of ignoring the one and failing on the other. No settings changed.",
+      upgradeAttributes: (old: Record<string, unknown>) => old,
+    },
+  ],
   globalArguments: GlobalArgsSchema,
   resources: {
     greeting: {

@@ -27,7 +27,9 @@ gh repo create puddle-works/<slug> --template puddle-works/puddle-template --pri
 
 Then replace the placeholders:
 
-1. Rename the extension in `manifest.yaml`, `extensions/models/` and `contracts.ts`
+1. Rename the extension in `manifest.yaml`, `extensions/models/` and `contracts.ts`,
+   and set `repository:` in `manifest.yaml` to the new repo's URL (`license:`
+   stays MIT unless you change `LICENSE`; publish needs both)
    (delete `example.ts`, its test and `workflows/workflow-example.yaml` once
    yours exist).
 2. Rewrite this README and the puddle section of `CLAUDE.md`.
@@ -51,10 +53,16 @@ make guardrails-check
 make publish VISIBILITY=private DRY_RUN=1   # stops after the dry run
 ```
 
-`puddle.mk` fetches the checks from the puddle-tooling release named by
-`TOOLING_REF` (default `v0.1.1`). Move to a newer release by changing it there
-and the `@vX.Y.Z` and `tooling-ref` in `ci.yml` together.
+`puddle.mk` fetches the checks and the publish script from puddle-tooling with
+git, at `TOOLING_REF`, and runs nothing unless the checkout is exactly
+`TOOLING_COMMIT`. CI checks out the same commit, and installs swamp from a
+pinned release whose SHA-256 it checks. Nothing downloaded is piped into a
+shell ([puddle-tooling ADR 0001][no-pipes]). Both are pinned to a commit until
+puddle-tooling tags a release with this change. To move to a newer release,
+change `TOOLING_REF` and `TOOLING_COMMIT` here and the `@` ref and
+`tooling-ref` in `ci.yml` together.
 
 [adr]: https://github.com/puddle-works/puddleworks-apps/blob/main/docs/adr/ADR-004-one-repo-per-puddle.md
 [tooling]: https://github.com/puddle-works/puddle-tooling
+[no-pipes]: https://github.com/puddle-works/puddle-tooling/blob/puck/safe-publish-path/docs/adr/0001-no-piped-remote-scripts.md
 [ui]: https://github.com/puddle-works/puddleworks-capture/blob/main/docs/adr/ADR-006-preact-on-the-server.md
