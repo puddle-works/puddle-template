@@ -16,8 +16,8 @@
 # (default: make test). Set ACCEPTED_WARNINGS to the ruleIds of dry-run warnings
 # the repo accepts on purpose, separated by spaces (default: none).
 
-TOOLING_REF ?= ab7656544f26b568e00b2e505c1f009d569596bd
-TOOLING_COMMIT ?= ab7656544f26b568e00b2e505c1f009d569596bd
+TOOLING_REF ?= 74f69e32e79bf305b694dc22d6c44399af11574c
+TOOLING_COMMIT ?= 74f69e32e79bf305b694dc22d6c44399af11574c
 TOOLING_REPO ?= https://github.com/puddle-works/puddle-tooling
 TOOLING_CACHE ?= $(HOME)/.cache/puddle-tooling
 DENO ?= $(shell swamp doctor extensions --json 2>/dev/null | jq -r '.denoPath')
