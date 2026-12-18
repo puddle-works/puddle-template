@@ -27,7 +27,9 @@ gh repo create puddle-works/<slug> --template puddle-works/puddle-template --pri
 
 Then replace the placeholders:
 
-1. Rename the extension in `manifest.yaml`, `extensions/models/` and `contracts.ts`
+1. Rename the extension in `manifest.yaml`, `extensions/models/` and `contracts.ts`,
+   and set `repository:` in `manifest.yaml` to the new repo's URL (`license:`
+   stays MIT unless you change `LICENSE`; publish needs both)
    (delete `example.ts`, its test and `workflows/workflow-example.yaml` once
    yours exist).
 2. Rewrite this README and the puddle section of `CLAUDE.md`.
